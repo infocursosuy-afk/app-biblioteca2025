@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Gestión Académica – INET – Taller 2 – 2025</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Librerías externas -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+  <script>
+    // Inicializar EmailJS con la Public Key configurada
+    (function(){
+      emailjs.init("fUXvWibDV7qhssGRP");
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- SPLASH -->
+  <section id="view-splash" class="splash">
+    <div class="panel">
+<pre id="fh-splash">
+====================================================================
+   SISTEMA DE GESTIÓN ACADÉMICA – v3.0 – INET – TALLER 2 – 2025
+====================================================================
+Fecha/Hora: —
+====================================================================
+Abra la consola integrada abajo. Tras el splash verá el login.
+</pre>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="view-login" class="wrap card hidden">
+    <h2>Sistema de Gestión Académica – INET – Taller 2 – 2025</h2>
+    <div class="row">
+      <input id="in-user" type="text" placeholder="Usuario" />
+      <input id="in-pass" type="password" placeholder="Contraseña" />
+      <input id="users-file" type="file" accept=".csv" />
+      <button id="btn-users-local" class="b-acc">Cargar users.csv</button>
+      <button id="btn-login" class="b-ok">Ingresar</button>
+
+    </div>
+  </section>
+
+  <!-- APLICACIÓN -->
+  <section id="view-app" class="wrap card hidden">
+    <div class="row">
+      <h3>Sistema de Gestión Académica – INET – Taller 2 – 2025</h3>
+      <span id="whoami"></span>
+      <button id="btn-logout" class="b-err">Cerrar sesión</button>
+    </div>
+    <hr />
+
+    <div class="row">
+      <input id="file-xlsx" type="file" accept=".xls,.xlsx" />
+      <button id="btn-cargar-xlsx" class="b-ok">Cargar archivo Excel</button>
+
+      <input id="obs-file" type="file" accept=".csv" />
+      <button id="obs-load" class="b-acc">Cargar observaciones.csv</button>
+
+      <button id="btn-clear-console" class="b-warn">Limpiar consola</button>
+    </div>
+
+    <h3>Consola</h3>
+    <div id="console" class="console"></div>
+
+    <div id="msg-login-ok" class="hidden"
+         style="margin-top:10px;padding:8px 12px;background:#14532d;color:#fff;border-radius:8px;">
+      ✅ Sesión iniciada correctamente.
+    </div>
+  </section>
+
+  <!-- Librerías externas -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+  <script>
+    emailjs.init("fUXvWibDV7qhssGRP");
+  </script>
+
+  <!-- SCRIPT DEL SPLASH -->
+  <script>
+    (function splashInit(){
+      const splash = document.getElementById("view-splash");
+      const fh = document.getElementById("fh-splash");
+      const login = document.getElementById("view-login");
+
+      const tick = () => {
+        fh.textContent =
+`====================================================================
+   SISTEMA DE GESTIÓN ACADÉMICA – v3.0 – INET – TALLER 2 – 2025
+====================================================================
+Fecha/Hora: ${new Date().toLocaleString("es-UY")}
+====================================================================
+Abra la consola integrada abajo. Tras el splash verá el login.`;
+      };
+
+      tick();
+      const iv = setInterval(tick, 1000);
+
+      setTimeout(() => {
+        clearInterval(iv);
+        splash.classList.add("fade-out");
+        setTimeout(() => {
+          splash.classList.add("hidden");
+          login.classList.remove("hidden");
+        }, 600);
+      }, 4000);
+    })();
+  </script>
+
+  <!-- Módulos principales (orden correcto) -->
+  <script src="mod_morosos.js"></script>
+  <script src="mod_amb.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
+</html>
